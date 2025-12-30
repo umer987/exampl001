@@ -1,0 +1,61 @@
+:root{
+  --deep-blue: #072f5f; /* Deep Trust Blue */
+  --emerald: #0fa66a; /* Emerald Justice Green */
+  --slate-white: #f8fafc;
+  --glass: rgba(255,255,255,0.06);
+}
+*{box-sizing:border-box}
+html,body,#root{height:100%;margin:0;font-family:Inter,system-ui,Arial}
+.app-root{background:linear-gradient(180deg,var(--slate-white),#ffffff);color:var(--deep-blue)}
+
+/* Hero */
+.hero{padding:48px 20px;min-height:70vh;display:flex;align-items:center;justify-content:center}
+.hero-inner{width:1200px;max-width:96%;display:flex;gap:36px;align-items:center}
+.hero-copy{flex:1}
+.title{font-family:Montserrat,Inter;font-size:40px;margin:0 0 12px;color:var(--deep-blue)}
+.subtitle{color:#28486a;margin:0 0 20px}
+.controls{display:flex;gap:18px;align-items:center}
+.mic-btn{display:inline-flex;align-items:center;gap:10px;padding:12px 16px;border-radius:999px;background:linear-gradient(90deg,var(--emerald),#0bb36b);color:white;border:none;cursor:pointer;box-shadow:0 10px 30px rgba(11,179,107,0.14);transform:translateZ(0);backdrop-filter:blur(6px)}
+.mic-btn svg{opacity:0.98}
+.mic-btn.listening{box-shadow:0 14px 40px rgba(15,166,106,0.22);transform:scale(1.02)}
+.glass-cards{display:flex;gap:12px}
+.glass{padding:10px 14px;border-radius:12px;background:linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.06);color:#eaf6f0;font-weight:600}
+
+.hero-visual{width:480px;display:flex;align-items:center;justify-content:center}
+.wave-wrap{position:relative;width:420px;height:260px;border-radius:18px;overflow:hidden;background:linear-gradient(180deg, rgba(7,47,95,0.08), rgba(15,166,106,0.02));box-shadow:0 20px 60px rgba(7,47,95,0.12)}
+.voice-wave{width:100%;height:100%;display:block}
+.glow-orb{position:absolute;right:24px;top:28px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 30% 30%, rgba(15,166,106,0.28), rgba(7,47,95,0.08));filter:blur(18px);transform:translateZ(0)}
+
+/* Categories */
+.categories{padding:64px 20px}
+.section-title{font-family:Montserrat;font-size:24px;margin:0 0 8px}
+.section-sub{color:#3b5168;margin:0 0 20px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.cat-card{padding:20px;border-radius:14px;background:var(--glass);border:1px solid rgba(255,255,255,0.04);transition:transform .28s ease, box-shadow .28s ease;cursor:pointer}
+.cat-card:hover{transform:translateY(-8px);box-shadow:0 18px 40px rgba(7,47,95,0.12)}
+.cat-card .icon{font-size:28px;margin-bottom:10px}
+
+/* Lawyers */
+.lawyers{padding:64px 20px}
+.profile-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.profile-card{display:flex;gap:12px;padding:18px;border-radius:12px;background:#fff;border:1px solid rgba(11,179,107,0.06);align-items:center}
+.avatar{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--deep-blue),var(--emerald));box-shadow:0 8px 20px rgba(7,47,95,0.12)}
+.profile-info h4{margin:0;font-size:16px}
+.profile-info .role{margin:4px 0 8px;color:#4b6a85}
+.whatsapp{display:inline-block;padding:8px 12px;background:linear-gradient(90deg,#25D366,#1DA851);color:white;border-radius:999px;text-decoration:none}
+.team{margin-top:30px}
+.team-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:12px}
+.team-card{padding:12px;border-radius:10px;background:linear-gradient(180deg,rgba(7,47,95,0.04),#ffffff);text-align:center}
+
+/* Parallax subtle */
+@media (prefers-reduced-motion: no-preference){
+  .hero-inner{transform:translateZ(0);}
+}
+
+/* Responsive */
+@media(max-width:900px){
+  .cards{grid-template-columns:repeat(2,1fr)}
+  .profile-grid{grid-template-columns:repeat(1,1fr)}
+  .hero-inner{flex-direction:column}
+  .hero-visual{width:100%}
+}
